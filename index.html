@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quote Machine</title>
+  <style>
+    body { background: #2c3e50; color: white; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0; }
+    .quote { width: 500px; text-align: center; font-style: italic; margin-bottom: 20px; }
+    button { padding: 12px 30px; background: #00d2d3; color: white; border: none; border-radius: 50px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="quote" id="quote">"Click for inspiration"</div>
+  <button onclick="newQuote()">New Quote</button>
+  <script>
+    const quotes = [
+      {text:"The only way to do great work is to love what you do.", author:"Steve Jobs"},
+      {text:"Innovation distinguishes between a leader and a follower.", author:"Steve Jobs"},
+      {text:"Stay hungry, stay foolish.", author:"Steve Jobs"},
+      {text:"Code is poetry.", author:"Anonymous"}
+    ];
+    function newQuote() {
+      const q = quotes[Math.floor(Math.random()*quotes.length)];
+      document.getElementById('quote').innerHTML = `"${q.text}"<br><br>— ${q.author}`;
+    }
+  </script>
+</body>
+</html>
